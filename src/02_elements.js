@@ -92,7 +92,7 @@ function enterPortal() {
   portal = null; waveChests.length = 0;
   npcs.length = 0; // NPC 离场
   // ★ 累计波次剧情推进
-  if (globalWave >= 15) { stageClear(); return; }
+	if (globalWave >= 20) { stageClear(); return; }
   // ★ 关卡过渡：1-1 结束 → 播放通关对话 → 洞窟场景
   if (globalWave === 5 && !caveSceneActive) {
     DIALOGUES._stageEnding = STAGE_ENDINGS['1-1'];
@@ -153,19 +153,25 @@ const ELEMS = {
   anemo:   { name: _('elem_anemo'), color: '#8bc34a', dark: '#558b2f' },
   electro: { name: _('elem_electro'), color: '#b388ff', dark: '#7c4dff' },
   cryo:    { name: _('elem_cryo'), color: '#81d4fa', dark: '#0288d1' },
-  boss:    { name: _('elem_boss'), color: '#ffb300', dark: '#e65100' },
+	  boss:    { name: _('elem_king'), color: '#ffb300', dark: '#e65100' },
 };
 const REACT_NAMES = {
-  'pyro:hydro': '蒸发', 'hydro:pyro': '蒸发',
-  'pyro:electro': '超载', 'electro:pyro': '超载',
-  'hydro:electro': '感电', 'electro:hydro': '感电',
+  'pyro:hydro': { id: 'vaporize', mult: 1.6 }, 'hydro:pyro': { id: 'vaporize', mult: 1.6 },
+  'pyro:electro': { id: 'overload', mult: 2.0 }, 'electro:pyro': { id: 'overload', mult: 2.0 },
+  'hydro:electro': { id: 'electro_charged', mult: 1.5 }, 'electro:hydro': { id: 'electro_charged', mult: 1.5 },
 };
 function resolveReaction(aura, hit) {
   const key = aura + ':' + hit;
   if (REACT_NAMES[key]) {
-    return { name: REACT_NAMES[key], mult: key.startsWith('pyro:hydro') || key.startsWith('hydro:pyro') ? 1.6 : key.startsWith('pyro:electro') || key.startsWith('electro:pyro') ? 2.0 : 1.5 };
+    const r = REACT_NAMES[key];
+    var displayName;
+    if (r.id === 'vaporize') displayName = _('react_vaporize');
+    else if (r.id === 'overload') displayName = _('react_overload');
+    else if (r.id === 'electro_charged') displayName = _('react_electro_charged');
+    else displayName = r.id;
+    return { id: r.id, name: displayName, mult: r.mult };
   }
-  if (aura === 'anemo' || hit === 'anemo') return { name: '扩散', mult: 1.2 };
+  if (aura === 'anemo' || hit === 'anemo') return { id: 'swirl', name: _('react_swirl'), mult: 1.2 };
   return null;
 }
 function damageEnemy(e, dmg, elem, opts) {
@@ -179,7 +185,7 @@ function damageEnemy(e, dmg, elem, opts) {
       // 元素反应攻击可以破盾
       if (elem && e.aura && e.aura.elem !== elem) {
         const r = resolveReaction(e.aura.elem, elem);
-        if (r && (r.name === '超载' || r.name === '蒸发')) {
+	        if (r && (r.id === 'overload' || r.id === 'vaporize')) {
           e._shieldBroken = true; e._shieldBreakT = 0.6;
           burst(e.x, e.y, '#8d6e63', 18, 200);
           addText(e.x, e.y - e.r - 30, _('fight_shield_break'), '#ff8f00', 18, 1.0);
@@ -217,7 +223,7 @@ function damageEnemy(e, dmg, elem, opts) {
     // ★ 惊喜时刻：1/20 会心一击全屏金闪
     if (Math.random() < 0.05) {
       burstFX = Math.max(burstFX, 0.25);
-      addText(e.x, e.y - e.r - 30, '💥 会心一击!', '#ffd54f', 20, 0.8);
+	      addText(e.x, e.y - e.r - 30, _('fight_critical'), '#ffd54f', 20, 0.8);
     }
   }
   e.hp -= dmg; e.hurtT = 0.15;
@@ -276,7 +282,7 @@ function damageEnemy(e, dmg, elem, opts) {
         particles.push({ x: e.x + rand(-20,20), y: e.y + rand(-20,20), vx: rand(-80,80), vy: rand(-120,-30), life: rand(.4,.8), max: .8, size: rand(3,6), color: rc, grav: 20 });
       }
       SFX.react();
-      if (r.name === '超载') {
+	      if (r.id === 'overload') {
         const blastR = 90 + (player.stats.chainReact || 0) * 30; // 连锁反应扩大范围
         for (const s of slimes) {
           if (s !== e && !s.dead && dist(e.x, e.y, s.x, s.y) < blastR) {
@@ -286,7 +292,7 @@ function damageEnemy(e, dmg, elem, opts) {
           }
         }
         SFX.boom(); shake = Math.max(shake, 9);
-      } else if (r.name === '感电') {
+	      } else if (r.id === 'electro_charged') {
         // 连锁闪电（chainReact 增加连锁次数）
         let prev = e, chained = new Set([e]);
         for (let c = 0; c < 1 + (player.stats.chainReact || 0); c++) {
@@ -302,14 +308,14 @@ function damageEnemy(e, dmg, elem, opts) {
           if (!best.aura) best.aura = { elem: elem, t: 6 };
           prev = best;
         }
-      } else if (r.name === '扩散' && !opts.noSpread) {
+	      } else if (r.id === 'swirl' && !opts.noSpread) {
         for (const s of slimes) {
           if (s !== e && !s.dead && dist(e.x, e.y, s.x, s.y) < 120) {
             damageEnemy(s, dmg * 0.5, elem, { noSpread: true, noCrit: true });
           }
         }
         shake = Math.max(shake, 5);
-      } else if (r.name === '蒸发') {
+	      } else if (r.id === 'vaporize') {
         for (let i = 0; i < 8; i++) particles.push({ x: e.x + rand(-8, 8), y: e.y - rand(0, 14), vx: rand(-30, 30), vy: rand(-60, -20), life: rand(.4, .8), max: .8, size: rand(4, 8), color: '#e3f2fd', grav: -10 });
       }
     } else {

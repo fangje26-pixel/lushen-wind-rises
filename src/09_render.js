@@ -1063,7 +1063,7 @@ function draw() {
       // 角色名
       ctx.textAlign = 'center';
       ctx.fillStyle = '#ffd54f'; ctx.font = 'bold 22px "Microsoft YaHei", sans-serif';
-      ctx.fillText(line.speaker || '艾莉丝', W / 2, H * .62);
+	      ctx.fillText(line.speaker || _('speaker_alice'), W / 2, H * .62);
       // 对话文字
       ctx.fillStyle = '#fff'; ctx.font = '17px "Microsoft YaHei", sans-serif';
       ctx.fillText(line.text, W / 2, H * .62 + 38);

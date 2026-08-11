@@ -112,13 +112,14 @@ function startGame() {
   if (stage === '1-1') globalWave = 0;
   else if (stage === '1-2') globalWave = 5;
   else if (stage === '1-3') globalWave = 10;
+  else if (stage === '1-4') globalWave = 15;
   else globalWave = 0;
   bulletTime = 0; perfectDodgeFlash = 0; afterimages.length = 0;
   dangerTimer = 0; dodgeGuaranteed = false;
   playerLevel = 0; playerExp = 0; playerSkillPoints = 0;
   skillLevels = { q: 0, e: 0, r: 0 }; skillUpChoice = false;
   weaponType = 'sword';
-  caveSceneActive = (stage === '1-2' || stage === '1-3'); // 1-2+ 洞窟场景
+  caveSceneActive = (stage === '1-2' || stage === '1-3' || stage === '1-4');
   caveTransition = 0; caveTransitionPhase = 0;
   caveColliders.length = 0; caveDecorations.length = 0;
   try { player.weaponLevels = JSON.parse(localStorage.getItem('miniGenshinWeapons') || '{"sword":1,"bow":1}'); } catch(e) { player.weaponLevels = { sword: 1, bow: 1 }; }
@@ -184,23 +185,27 @@ function gameOver() {
 // 关卡通关
 const STAGE_ENDINGS = {
   '1-1': [
-    { speaker: '旁白', text: '草原的风拂过你的脸。你感觉到体内的五种力量在微微发热。' },
-    { speaker: '阿狸', text: '第一阶段完成了。我留下的魅惑之力还不够稳定——后面的路会更难。但你已经证明了你有资格。' },
-    { speaker: '派蒙', text: '那座塔……是拉克丝建的吧。她真的好厉害。但也一定很孤独——一个人扛着所有光。' },
-    { speaker: '旁白', text: '—— 1-1 裂隙苏醒 · 通关 ——' },
+    { speaker: _('speaker_narrator'), text: _('stage_end_1_1_0') },
+    { speaker: _('speaker_ahri'), text: _('stage_end_1_1_1') },
+    { speaker: _('speaker_paimon'), text: _('stage_end_1_1_2') },
+    { speaker: _('speaker_narrator'), text: _('stage_end_1_1_3') },
   ],
   '1-2': [
-    { speaker: '蔚', text: '嘿！我感觉到你在用我的拳头！虽然不是真的拳头——但那种"砸过去再说"的气势，我很欣赏。' },
-    { speaker: '艾莉丝', text: '壁画上的人——符文之地的五个英雄——他们真的存在过。他们的力量还在你体内活着。' },
-    { speaker: '亚索', text: '前方的路不会更容易。但孤独是剑客的常态。你不需要成为任何人——做你自己就够了。' },
-    { speaker: '旁白', text: '—— 1-2 遗忘之塔 · 通关 ——' },
+    { speaker: _('speaker_vi'), text: _('stage_end_1_2_0') },
+    { speaker: _('speaker_alice'), text: _('stage_end_1_2_1') },
+    { speaker: _('speaker_yasuo'), text: _('stage_end_1_2_2') },
+    { speaker: _('speaker_narrator'), text: _('stage_end_1_2_3') },
   ],
   '1-3': [
-    { speaker: '拉克丝', text: '封印完成了。我感觉到裂隙在愈合——它在变暖。不再是虚空的那种冷。' },
-    { speaker: '金克斯', text: '哇哦！我们成功了？！五个人加一个旅者——听起来像一个奇怪的乐队。我喜欢！' },
-    { speaker: '露米', text: '谢谢你们。符文之地的战士们，提瓦特的旅者。裂隙被封住了——至少能撑一千年。该回家了。' },
-    { speaker: '旁白', text: '五个回声渐渐安静下来。你躺在草地上，天空澄澈。一朵金色的花，开在塔曾经矗立的地方。' },
-    { speaker: '旁白', text: '—— 1-3 千年之约 · 通关 ——' },
+    { speaker: _('speaker_lux'), text: _('stage_end_1_3_0') },
+    { speaker: _('speaker_jinx'), text: _('stage_end_1_3_1') },
+    { speaker: _('speaker_lumine'), text: _('stage_end_1_3_2') },
+    { speaker: _('speaker_narrator'), text: _('stage_end_1_3_3') },
+    { speaker: _('speaker_narrator'), text: _('stage_end_1_3_4') },
+  ],
+  '1-4': [
+    { speaker: _('speaker_narrator'), text: _('stage_end_1_4_0') },
+    { speaker: _('speaker_narrator'), text: _('stage_end_1_4_1') },
   ],
 };
 function stageClear() {
@@ -208,7 +213,7 @@ function stageClear() {
   if (globalWave >= 5) markStorySeen();
   saveCareerStats(kills, globalWave, Math.floor(elapsed));
   // ★ 通关奖励技能点
-  const pts = stage === '1-1' ? 1 : stage === '1-2' ? 2 : stage === '1-3' ? 3 : 0;
+  const pts = stage === '1-1' ? 1 : stage === '1-2' ? 2 : stage === '1-3' ? 3 : stage === '1-4' ? 4 : 0;
   if (pts > 0) {
     const td = getSkillTreeData();
     td.points += pts;

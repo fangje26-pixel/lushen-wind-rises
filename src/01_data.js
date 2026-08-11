@@ -6,7 +6,7 @@ const STAGES = {
   '1-1': { name: _('stage_1_1_name'), fullName: _('stage_1_1_full'), color: '#81c784', hpMult: 1.0, dmgMult: 1.0, goldMult: 1.0, spawnMult: 1.0, maxWave: 5, desc: _('stage_1_1_desc'), icon: '🌿' },
   '1-2': { name: _('stage_1_2_name'), fullName: _('stage_1_2_full'), color: '#ff8f00', hpMult: 1.5, dmgMult: 1.4, goldMult: 1.3, spawnMult: 1.2, maxWave: 5, desc: _('stage_1_2_desc'), icon: '🔥' },
   '1-3': { name: _('stage_1_3_name'), fullName: _('stage_1_3_full'), color: '#ff5252', hpMult: 2.0, dmgMult: 1.8, goldMult: 1.6, spawnMult: 1.4, maxWave: 5, desc: _('stage_1_3_desc'), icon: '💎' },
-  '1-4': { name: _('stage_1_4_name'), fullName: _('stage_1_4_full'), color: '#7c4dff', hpMult: 2.5, dmgMult: 2.2, goldMult: 2.0, spawnMult: 1.6, maxWave: 5, desc: _('stage_1_4_desc'), icon: '🔮', locked: true },
+  '1-4': { name: _('stage_1_4_name'), fullName: _('stage_1_4_full'), color: '#7c4dff', hpMult: 2.5, dmgMult: 2.2, goldMult: 2.0, spawnMult: 1.6, maxWave: 5, desc: _('stage_1_4_desc'), icon: '🔮' },
 };
 let dailySeed = 0;
 let dailyModifier = null;
@@ -14,7 +14,7 @@ let dailyModifier = null;
 // ---------- 解锁系统 ----------
 const LOCKED_HEROES = ['yasuo', 'lux', 'ekko'];
 const HERO_UNLOCK = { yasuo: '1-1', lux: '1-2', ekko: '1-2' };
-const STAGE_UNLOCK = { '1-2': '1-1', '1-3': '1-2' };
+const STAGE_UNLOCK = { '1-2': '1-1', '1-3': '1-2', '1-4': '1-3' };
 
 function getUnlocks() {
   try { return JSON.parse(localStorage.getItem('miniGenshinUnlocksV2') || '{"heroes":[],"stages":["1-1"]}'); }
@@ -41,6 +41,7 @@ function checkUnlocksOnClear() {
   }
   if (stage === '1-1') saveUnlock('stage', '1-2');
   if (stage === '1-2') saveUnlock('stage', '1-3');
+  if (stage === '1-3') saveUnlock('stage', '1-4');
 }
 
 // ---------- 全局游戏数据 ----------
@@ -347,28 +348,28 @@ let aliceSpawnedWaves = []; // 已触发过的波次
 
 const DIALOGUES = {
   opening: [
-    { speaker: '???', text: '……醒醒。能听到我吗？' },
-    { speaker: '???', text: '我是阿狸。或者说，我曾是阿狸——一只来自异世界的九尾妖狐。我们的世界叫符文之地。而这里，叫提瓦特。' },
-    { speaker: '派蒙', text: '喂！！快醒醒啊旅行者！！我是派蒙——呃，也算是你的向导！用 WASD 移动，鼠标攻击——剩下的路上说！' },
-    { speaker: '派蒙', text: '你身上有五种力量在共鸣……那是五个笨蛋留给你的礼物。等你准备好了，我会告诉你是谁。' },
+    { speaker: _('speaker_unknown'), text: _('story_open_0') },
+    { speaker: _('speaker_unknown'), text: _('story_open_1') },
+    { speaker: _('speaker_paimon'), text: _('story_open_2') },
+    { speaker: _('speaker_paimon'), text: _('story_open_3') },
   ],
   alice: {
-    1: [{ text: '你听到了吗？阿狸的声音。她是第一个穿越裂隙来到提瓦特的符文之地英雄。五年后，金克斯来了。再后来，蔚、亚索、拉克丝……他们一个接一个，为了同一件事。' }],
-    2: [{ text: '金克斯想把裂隙炸掉——她差点把半个草原掀翻。蔚想用拳头把裂隙砸回去——她砸了三天三夜，裂隙裂得更大了。但她说："至少我试过。"' }],
-    3: [{ text: '亚索是最沉默的一个。他什么都没说，只是一遍遍用剑斩向裂隙。后来我才知道——在他的世界，他背负着弑师的冤罪。他来提瓦特不是为了当英雄，是为了找一个能让他赎罪的地方。' }],
-    4: [{ text: '五个英雄里，只有拉克丝的光明魔法能和裂隙产生共鸣。她找到了封印的方法——但她一个人不够。她需要另外四个人的力量，加上一个来自提瓦特的旅者。那个旅者叫露米。' }],
-    5: [{ text: '露米——她把自己封进了裂隙里。不是被迫的，是她自己选的。她说提瓦特的伤，该由提瓦特人来承受。拉克丝哭了整整一夜。第二天早上，塔就立起来了。' }],
-    6: [{ text: '裂隙快合上了……我能感觉到。那些回声在你体内——他们在变暖，不再是虚空的那种冷。谢谢你。符文之地和提瓦特——也许从来就是同一个世界的两个碎片。' }],
+    1: [{ text: _('story_alice_1') }],
+    2: [{ text: _('story_alice_2') }],
+    3: [{ text: _('story_alice_3') }],
+    4: [{ text: _('story_alice_4') }],
+    5: [{ text: _('story_alice_5') }],
+    6: [{ text: _('story_alice_6') }],
   },
   ending: [
-    { speaker: '旁白', text: '封印完成的瞬间，你听到了五个人的声音。' },
-    { speaker: '阿狸', text: '终于结束了。替我告诉下一个九尾狐——魅惑不是武器，是理解他人内心的方式。' },
-    { speaker: '金克斯', text: '嘿！那个炸裂隙的主意其实不错吧？好吧好吧，下次我会先打招呼再炸。如果还有下次的话。' },
-    { speaker: '蔚', text: '嘿，拳头解决不了一切——但至少能让问题变小一点。剩下的，就靠你们了。' },
-    { speaker: '亚索', text: '风会记住每一个在战斗中倒下的人。也会记住每一个站起来的。你们——都是后者。' },
-    { speaker: '拉克丝', text: '光明从不独行。它需要黑暗来被看见，需要同伴来被传递。谢谢你们——接住了我的光。' },
-    { speaker: '旁白', text: '五个声音消失了。露米站在你面前，终于笑了。' },
-    { speaker: '露米', text: '他们回符文之地了。该我们回家了。' },
+    { speaker: _('speaker_narrator'), text: _('story_end_0') },
+    { speaker: _('speaker_ahri'), text: _('story_end_1') },
+    { speaker: _('speaker_jinx'), text: _('story_end_2') },
+    { speaker: _('speaker_vi'), text: _('story_end_3') },
+    { speaker: _('speaker_yasuo'), text: _('story_end_4') },
+    { speaker: _('speaker_lux'), text: _('story_end_5') },
+    { speaker: _('speaker_narrator'), text: _('story_end_6') },
+    { speaker: _('speaker_lumine'), text: _('story_end_7') },
   ],
 };
 
@@ -391,13 +392,19 @@ function advanceCutscene() {
         wave = 0; // 重置每关波次计数
         caveTransition = 1; caveSceneActive = true;
         stage = '1-2';
-      } else if (stage === '1-2') {
-        wave = 0; // 重置每关波次计数
-        stage = '1-3';
-        // 1-3 开始：直接进下一波加载
-        playerSkillPoints = 1; loadingTimer = 1.2; loadingWave = globalWave + 1;
-        setState('play');
-      }
+	      } else if (stage === '1-2') {
+	        wave = 0; // 重置每关波次计数
+	        stage = '1-3';
+	        // 1-3 开始：直接进下一波加载
+	        playerSkillPoints = 1; loadingTimer = 1.2; loadingWave = globalWave + 1;
+	        setState('play');
+	      } else if (stage === '1-3') {
+	        wave = 0;
+	        caveSceneActive = true; // 1-4 继续洞窟场景
+	        stage = '1-4';
+	        playerSkillPoints = 1; loadingTimer = 1.2; loadingWave = globalWave + 1;
+	        setState('play');
+	      }
     }
     else cutscene = null;
   }
@@ -410,7 +417,7 @@ function spawnAlice() {
     if (ax > 60 && ax < WORLD_W - 60 && ay > 60 && ay < WORLD_H - 60) break;
   }
   const visitNum = aliceSpawnedWaves.length + 1; // 第几次见面
-  npcs.push({ x: ax, y: ay, name: '艾莉丝', wave: visitNum, dialogue: DIALOGUES.alice[visitNum] || [], giftGiven: false, bubbleT: 0 });
+  npcs.push({ x: ax, y: ay, name: _('npc_alice'), wave: visitNum, dialogue: DIALOGUES.alice[visitNum] || [], giftGiven: false, bubbleT: 0 });
   aliceSpawnedWaves.push(globalWave); // ★ 用 globalWave 追踪，避免跨关卡重复
 }
 
@@ -420,24 +427,21 @@ try { storySkipAllowed = localStorage.getItem('miniGenshinStorySeen') === '1'; }
 
 const STORY_LINES = [
   '',
-  // === 1-1 裂隙苏醒 ===
-  { speaker: '旁白', text: '你从混沌中醒来。身下是陌生的草原，头顶是一片撕裂天空的紫色裂隙。一个声音在你脑海中回荡——虚幻的、妩媚的，带着狐狸般的狡黠："终于来了……新的旅者。我叫阿狸，来自符文之地。或者说——我曾是阿狸。"' },
-  { speaker: '派蒙', text: '白色的小身影飘到你面前。"我叫派蒙！"她努力做出可靠的表情，"你身上有五种力量在共鸣——那是五个来自异世界的笨蛋留给你的。他们一个接一个穿越裂隙来到提瓦特，为了同一个目的。但先别问——你得先活下来！"' },
-  { speaker: '派蒙', text: '"阿狸是第一个来的。"派蒙飘在你身边，语气突然认真起来，"她用魅惑术试图安抚裂隙里的虚空生物。但裂隙太强了，反噬了她的魔力。她的九条尾巴断了三条。所以她的力量在你体内是最不稳定的——但也是最快的。"' },
-  { speaker: '派蒙', text: '怪物身上刻着不属于这个世界的符文。艾莉丝——一个粉发的冒险家——跪下来查看尸体："这是符文之地的封印术式。金克斯来的时候，在每只魔物身上刻了追踪符文。她说这叫\'方便事后算账\'。"艾莉丝苦笑，"她总把严肃的事搞得像在玩。"' },
-  { speaker: '旁白', text: '虚空尖塔刺破地平线。派蒙停下来，轻声说："那座塔是拉克丝建的。她用光元素把裂隙压缩成塔的形状——一座能封住虚空、但需要人守的监狱。"她顿了顿，"守塔的人叫露米。她是提瓦特的旅者。和你一样。而现在——她快撑不住了。"' },
-  // === 1-2 遗忘之塔 ===
-  { speaker: '旁白', text: '洞窟深处，岩浆映红了墙壁。壁画上刻着五个身影——九尾的妖狐、扛着枪炮的瘦小影子、双拳燃烧的战士、执剑独行的浪人、手捧光芒的法师。"他们是第一批裂隙远征军。"派蒙轻声说。' },
-  { speaker: '派蒙', text: '"蔚是第三个来的。符文之地的皮城执法官。"派蒙摸着壁画上拳头的印记，"她想用蛮力把裂隙砸回去。砸了三天三夜。裂隙没合上——但也没再扩大。她给大家争取了时间。后来她手骨全碎了，还在笑，说\'至少我试过\'。"' },
-  { speaker: '派蒙', text: '"亚索是最沉默的一个。他来的时候什么都没说，只是一遍遍用剑斩裂隙的边缘。"派蒙的声音低了下去，"后来我才知道——在他的世界，他被诬陷弑师。他来提瓦特不是当英雄，是找一个能让他赎罪的地方。他觉得自己不配被记住。"' },
-  { speaker: '派蒙', text: '"拉克丝是最后一个来的——也是唯一找到封印方法的人。"派蒙指着壁画的中心，那里画着一道光线连接着五个身影，"她发现：裂隙是虚空和现世的裂缝，需要五种不同性质的力量同时作用才能弥合。狡黠、狂躁、执着、孤独、温暖——她需要另外四个人。"' },
-  { speaker: '旁白', text: '塔门在你面前打开。里面没有怪物——只有无尽的阶梯，和回荡在空气中的五个声音。"旅者，你终于来了。"那是阿狸。"我们等了一千年。"那是蔚。"露米还在上面。"那是拉克丝。塔顶传来一声低沉的轰鸣。一下。两下。像心跳。' },
-  // === 1-3 千年之约 ===
-  { speaker: '露米', text: '塔顶。一个女人悬浮在水晶中——露米。她的身体一半是血肉，一半是虚空。"一千年前，我和五个符文之地的战士一起走到这里。"她的声音像从很远的地方传来，"拉克丝说：需要一个人留下来当锚点。阿狸说：我来。金克斯说：抽签。蔚说：我最扛揍。亚索说：让我赎罪。"' },
-  { speaker: '露米', text: '"最后是我跳下去的。"露米睁开那只人类的眼睛，"因为我是提瓦特人——提瓦特的裂隙，该由提瓦特人来守。他们五个把力量给了我，然后被裂隙弹回了符文之地。他们回不来了。但他们把力量留了下来——就是我送出去的五枚回声。在你体内。"' },
-  { speaker: '露米', text: '"现在裂隙又要裂开了。"露米抬起手，整座塔开始震动，"你需要用那五种力量重新封印它。阿狸的狡黠让它迷惑。金克斯的狂躁让它恐惧。蔚的执着让它退缩。亚索的孤独让它迷失。拉克丝的光芒——让它愈合。"' },
-  { speaker: '旁白', text: '五种力量在你体内同时爆发。你看到了他们——阿狸在笑，金克斯在挥手，蔚在比拳头，亚索在点头，拉克丝在流泪。"我们的任务完成了。"阿狸说。"接下来交给你了，旅者。"拉克丝说。光吞没了一切。' },
-  { speaker: '旁白', text: '你躺在草地上醒来。天空没有裂隙。派蒙趴在你胸口睡着了。你感觉到五个回声还在——微弱但温暖，像五个老朋友靠着你的肩膀。远处，虚空尖塔已经消失。但在它原来的位置，开着一朵花。一朵你叫不出名字的、金色的花。' },
+  { speaker: _('speaker_narrator'), text: _('story_load_1') },
+  { speaker: _('speaker_paimon'), text: _('story_load_2') },
+  { speaker: _('speaker_paimon'), text: _('story_load_3') },
+  { speaker: _('speaker_paimon'), text: _('story_load_4') },
+  { speaker: _('speaker_narrator'), text: _('story_load_5') },
+  { speaker: _('speaker_narrator'), text: _('story_load_6') },
+  { speaker: _('speaker_paimon'), text: _('story_load_7') },
+  { speaker: _('speaker_paimon'), text: _('story_load_8') },
+  { speaker: _('speaker_paimon'), text: _('story_load_9') },
+  { speaker: _('speaker_narrator'), text: _('story_load_10') },
+  { speaker: _('speaker_lumine'), text: _('story_load_11') },
+  { speaker: _('speaker_lumine'), text: _('story_load_12') },
+  { speaker: _('speaker_lumine'), text: _('story_load_13') },
+  { speaker: _('speaker_narrator'), text: _('story_load_14') },
+  { speaker: _('speaker_narrator'), text: _('story_load_15') },
 ];
 
 function markStorySeen() {

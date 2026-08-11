@@ -267,19 +267,28 @@ function drawMenu() {
       ctx.fillStyle = '#555'; ctx.font = '9px "Microsoft YaHei", sans-serif';
 	      ctx.fillText(_('menu_stage_unlock', {stage: (STAGES[reqStage] ? STAGES[reqStage].name : '?')}), dx + btnW / 2, diffY + 34);
     }
-  }
-  // 1-4 预告
-  const teaserX = diffX0 + stageKeys.length * (btnW + btnGap) + 8;
-  ctx.fillStyle = 'rgba(20,20,30,.7)';
-  roundRect(teaserX, diffY, 80, btnH, 6); ctx.fill();
-  ctx.strokeStyle = '#444'; ctx.lineWidth = 1;
-  roundRect(teaserX, diffY, 80, btnH, 6); ctx.stroke();
-  ctx.fillStyle = '#555'; ctx.font = 'bold 12px "Microsoft YaHei", sans-serif';
-  ctx.fillText('🔮 1-4 ???', teaserX + 40, diffY + 20);
-  // 每日挑战按钮
+	}
+	// 1-4 关卡按钮
+	const s4 = '1-4';
+	const s4Unlocked = isStageUnlocked(s4);
+	const s4X = diffX0 + stageKeys.length * (btnW + btnGap) + 8;
+	const s4Sel = stage === s4;
+	ctx.fillStyle = s4Sel ? 'rgba(124,77,255,.35)' : s4Unlocked ? 'rgba(30,40,30,.7)' : 'rgba(20,20,30,.7)';
+	roundRect(s4X, diffY, btnW, btnH, 6); ctx.fill();
+	ctx.strokeStyle = s4Unlocked ? (s4Sel ? '#7c4dff' : '#555') : '#444';
+	ctx.lineWidth = s4Sel ? 2 : 1;
+	roundRect(s4X, diffY, btnW, btnH, 6); ctx.stroke();
+	ctx.fillStyle = s4Unlocked ? (s4Sel ? '#7c4dff' : '#aaa') : '#555';
+	ctx.font = 'bold 12px "Microsoft YaHei", sans-serif';
+	ctx.fillText(s4Unlocked ? STAGES[s4].icon + ' ' + STAGES[s4].fullName : '🔮 ' + _('stage_1_4_name'), s4X + btnW / 2, diffY + 20);
+	if (!s4Unlocked) {
+	  ctx.fillStyle = '#555'; ctx.font = '9px "Microsoft YaHei", sans-serif';
+	  ctx.fillText(_('menu_stage_unlock', {stage: (STAGES['1-3'] ? STAGES['1-3'].name : '?')}), s4X + btnW / 2, diffY + 34);
+	}
+	// 每日挑战按钮
   const dailySeedVal = getDailySeed();
   const dailyMod = getDailyModifier();
-  const dailyX = teaserX + 80 + 14;
+	const dailyX = s4X + btnW + 14;
   const isDaily = dailySeed === dailySeedVal;
   ctx.fillStyle = isDaily ? 'rgba(255,180,0,.35)' : 'rgba(30,40,30,.7)';
   roundRect(dailyX, diffY, 130, btnH, 6); ctx.fill();
@@ -438,8 +447,8 @@ function menuClick(x, y) {
   if (menuUI.diffBtns) {
     for (let i = 0; i < menuUI.diffBtns.length; i++) {
       if (inRect(menuUI.diffBtns[i], x, y)) {
-        const s = ['1-1','1-2','1-3'][i];
-        if (!isStageUnlocked(s)) return false;
+	        const s = ['1-1','1-2','1-3','1-4'][i];
+	        if (!isStageUnlocked(s)) return false;
         stage = s;
         dailySeed = 0;
         SFX.pickup(); return true;
@@ -636,7 +645,7 @@ function drawArtifactTab() {
 	ctx.fillText(_('art_set_list') + setKeys.map(k => { const s = ARTIFACT_SETS[k]; return s.icon + s.name + '(' + (setCount[k] || 0) + '/2)'; }).join('  '), W / 2, setY + 60);
 }
 function drawGameOver() {
-  const isWin = globalWave >= 15;
+	const isWin = globalWave >= 20;
   ctx.fillStyle = isWin ? 'rgba(10,30,10,.78)' : 'rgba(30,6,6,.72)';
   ctx.fillRect(0, 0, W, H);
   ctx.textAlign = 'center';

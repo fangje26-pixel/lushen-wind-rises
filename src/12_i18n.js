@@ -466,6 +466,73 @@ var I18N = {
     speaker_paimon: '派蒙',
     speaker_alice: '艾莉丝',
     speaker_lumine: '露米',
+
+    // ===== Speaker names (heroes for dialogue) =====
+    speaker_ahri: '阿狸',
+    speaker_jinx: '金克斯',
+    speaker_vi: '蔚',
+    speaker_yasuo: '亚索',
+    speaker_lux: '拉克丝',
+    speaker_ekko: '艾克',
+
+    // ===== DIALOGUES: opening =====
+    story_open_0: '……醒醒。能听到我吗？',
+    story_open_1: '我是阿狸。或者说，我曾是阿狸——一只来自异世界的九尾妖狐。我们的世界叫符文之地。而这里，叫提瓦特。',
+    story_open_2: '喂！！快醒醒啊旅行者！！我是派蒙——呃，也算是你的向导！用 WASD 移动，鼠标攻击——剩下的路上说！',
+    story_open_3: '你身上有五种力量在共鸣……那是五个笨蛋留给你的礼物。等你准备好了，我会告诉你是谁。',
+
+    // ===== DIALOGUES: alice =====
+    story_alice_1: '你听到了吗？阿狸的声音。她是第一个穿越裂隙来到提瓦特的符文之地英雄。五年后，金克斯来了。再后来，蔚、亚索、拉克丝……他们一个接一个，为了同一件事。',
+    story_alice_2: '金克斯想把裂隙炸掉——她差点把半个草原掀翻。蔚想用拳头把裂隙砸回去——她砸了三天三夜，裂隙裂得更大了。但她说："至少我试过。"',
+    story_alice_3: '亚索是最沉默的一个。他什么都没说，只是一遍遍用剑斩向裂隙。后来我才知道——在他的世界，他背负着弑师的冤罪。他来提瓦特不是为了当英雄，是为了找一个能让他赎罪的地方。',
+    story_alice_4: '五个英雄里，只有拉克丝的光明魔法能和裂隙产生共鸣。她找到了封印的方法——但她一个人不够。她需要另外四个人的力量，加上一个来自提瓦特的旅者。那个旅者叫露米。',
+    story_alice_5: '露米——她把自己封进了裂隙里。不是被迫的，是她自己选的。她说提瓦特的伤，该由提瓦特人来承受。拉克丝哭了整整一夜。第二天早上，塔就立起来了。',
+    story_alice_6: '裂隙快合上了……我能感觉到。那些回声在你体内——他们在变暖，不再是虚空的那种冷。谢谢你。符文之地和提瓦特——也许从来就是同一个世界的两个碎片。',
+
+    // ===== DIALOGUES: ending =====
+    story_end_0: '封印完成的瞬间，你听到了五个人的声音。',
+    story_end_1: '终于结束了。替我告诉下一个九尾狐——魅惑不是武器，是理解他人内心的方式。',
+    story_end_2: '嘿！那个炸裂隙的主意其实不错吧？好吧好吧，下次我会先打招呼再炸。如果还有下次的话。',
+    story_end_3: '嘿，拳头解决不了一切——但至少能让问题变小一点。剩下的，就靠你们了。',
+    story_end_4: '风会记住每一个在战斗中倒下的人。也会记住每一个站起来的。你们——都是后者。',
+    story_end_5: '光明从不独行。它需要黑暗来被看见，需要同伴来被传递。谢谢你们——接住了我的光。',
+    story_end_6: '五个声音消失了。露米站在你面前，终于笑了。',
+    story_end_7: '他们回符文之地了。该我们回家了。',
+
+    // ===== STORY_LINES (loading screen lore) =====
+    story_load_1: '你从混沌中醒来。身下是陌生的草原，头顶是一片撕裂天空的紫色裂隙。一个声音在你脑海中回荡——虚幻的、妩媚的，带着狐狸般的狡黠："终于来了……新的旅者。我叫阿狸，来自符文之地。或者说——我曾是阿狸。"',
+    story_load_2: '白色的小身影飘到你面前。"我叫派蒙！"她努力做出可靠的表情，"你身上有五种力量在共鸣——那是五个来自异世界的笨蛋留给你的。他们一个接一个穿越裂隙来到提瓦特，为了同一个目的。但先别问——你得先活下来！"',
+    story_load_3: '"阿狸是第一个来的。"派蒙飘在你身边，语气突然认真起来，"她用魅惑术试图安抚裂隙里的虚空生物。但裂隙太强了，反噬了她的魔力。她的九条尾巴断了三条。所以她的力量在你体内是最不稳定的——但也是最快的。"',
+    story_load_4: '怪物身上刻着不属于这个世界的符文。艾莉丝——一个粉发的冒险家——跪下来查看尸体："这是符文之地的封印术式。金克斯来的时候，在每只魔物身上刻了追踪符文。她说这叫\'方便事后算账\'。"艾莉丝苦笑，"她总把严肃的事搞得像在玩。"',
+    story_load_5: '虚空尖塔刺破地平线。派蒙停下来，轻声说："那座塔是拉克丝建的。她用光元素把裂隙压缩成塔的形状——一座能封住虚空、但需要人守的监狱。"她顿了顿，"守塔的人叫露米。她是提瓦特的旅者。和你一样。而现在——她快撑不住了。"',
+    story_load_6: '洞窟深处，岩浆映红了墙壁。壁画上刻着五个身影——九尾的妖狐、扛着枪炮的瘦小影子、双拳燃烧的战士、执剑独行的浪人、手捧光芒的法师。"他们是第一批裂隙远征军。"派蒙轻声说。',
+    story_load_7: '"蔚是第三个来的。符文之地的皮城执法官。"派蒙摸着壁画上拳头的印记，"她想用蛮力把裂隙砸回去。砸了三天三夜。裂隙没合上——但也没再扩大。她给大家争取了时间。后来她手骨全碎了，还在笑，说\'至少我试过\'。"',
+    story_load_8: '"亚索是最沉默的一个。他来的时候什么都没说，只是一遍遍用剑斩裂隙的边缘。"派蒙的声音低了下去，"后来我才知道——在他的世界，他被诬陷弑师。他来提瓦特不是当英雄，是找一个能让他赎罪的地方。他觉得自己不配被记住。"',
+    story_load_9: '"拉克丝是最后一个来的——也是唯一找到封印方法的人。"派蒙指着壁画的中心，那里画着一道光线连接着五个身影，"她发现：裂隙是虚空和现世的裂缝，需要五种不同性质的力量同时作用才能弥合。狡黠、狂躁、执着、孤独、温暖——她需要另外四个人。"',
+    story_load_10: '塔门在你面前打开。里面没有怪物——只有无尽的阶梯，和回荡在空气中的五个声音。"旅者，你终于来了。"那是阿狸。"我们等了一千年。"那是蔚。"露米还在上面。"那是拉克丝。塔顶传来一声低沉的轰鸣。一下。两下。像心跳。',
+    story_load_11: '塔顶。一个女人悬浮在水晶中——露米。她的身体一半是血肉，一半是虚空。"一千年前，我和五个符文之地的战士一起走到这里。"她的声音像从很远的地方传来，"拉克丝说：需要一个人留下来当锚点。阿狸说：我来。金克斯说：抽签。蔚说：我最扛揍。亚索说：让我赎罪。"',
+    story_load_12: '"最后是我跳下去的。"露米睁开那只人类的眼睛，"因为我是提瓦特人——提瓦特的裂隙，该由提瓦特人来守。他们五个把力量给了我，然后被裂隙弹回了符文之地。他们回不来了。但他们把力量留了下来——就是我送出去的五枚回声。在你体内。"',
+    story_load_13: '"现在裂隙又要裂开了。"露米抬起手，整座塔开始震动，"你需要用那五种力量重新封印它。阿狸的狡黠让它迷惑。金克斯的狂躁让它恐惧。蔚的执着让它退缩。亚索的孤独让它迷失。拉克丝的光芒——让它愈合。"',
+    story_load_14: '五种力量在你体内同时爆发。你看到了他们——阿狸在笑，金克斯在挥手，蔚在比拳头，亚索在点头，拉克丝在流泪。"我们的任务完成了。"阿狸说。"接下来交给你了，旅者。"拉克丝说。光吞没了一切。',
+    story_load_15: '你躺在草地上醒来。天空没有裂隙。派蒙趴在你胸口睡着了。你感觉到五个回声还在——微弱但温暖，像五个老朋友靠着你的肩膀。远处，虚空尖塔已经消失。但在它原来的位置，开着一朵花。一朵你叫不出名字的、金色的花。',
+
+    // ===== STAGE_ENDINGS =====
+    stage_end_1_1_0: '草原的风拂过你的脸。你感觉到体内的五种力量在微微发热。',
+    stage_end_1_1_1: '第一阶段完成了。我留下的魅惑之力还不够稳定——后面的路会更难。但你已经证明了你有资格。',
+    stage_end_1_1_2: '那座塔……是拉克丝建的吧。她真的好厉害。但也一定很孤独——一个人扛着所有光。',
+    stage_end_1_1_3: '—— 1-1 裂隙苏醒 · 通关 ——',
+    stage_end_1_2_0: '嘿！我感觉到你在用我的拳头！虽然不是真的拳头——但那种"砸过去再说"的气势，我很欣赏。',
+    stage_end_1_2_1: '壁画上的人——符文之地的五个英雄——他们真的存在过。他们的力量还在你体内活着。',
+    stage_end_1_2_2: '前方的路不会更容易。但孤独是剑客的常态。你不需要成为任何人——做你自己就够了。',
+    stage_end_1_2_3: '—— 1-2 遗忘之塔 · 通关 ——',
+    stage_end_1_3_0: '封印完成了。我感觉到裂隙在愈合——它在变暖。不再是虚空的那种冷。',
+    stage_end_1_3_1: '哇哦！我们成功了？！五个人加一个旅者——听起来像一个奇怪的乐队。我喜欢！',
+    stage_end_1_3_2: '谢谢你们。符文之地的战士们，提瓦特的旅者。裂隙被封住了——至少能撑一千年。该回家了。',
+    stage_end_1_3_3: '五个回声渐渐安静下来。你躺在草地上，天空澄澈。一朵金色的花，开在塔曾经矗立的地方。',
+    stage_end_1_3_4: '—— 1-3 千年之约 · 通关 ——',
+    stage_end_1_4_0: '前方的迷雾渐渐散去……新的冒险在等待。',
+    stage_end_1_4_1: '—— 1-4 ？？？ · 通关 ——',
+
     speaker_unknown: '???',
   },
 
@@ -903,6 +970,73 @@ var I18N = {
     speaker_paimon: 'Paimon',
     speaker_alice: 'Alice',
     speaker_lumine: 'Lumine',
+
+    // ===== Speaker names (heroes for dialogue) =====
+    speaker_ahri: 'Ahri',
+    speaker_jinx: 'Jinx',
+    speaker_vi: 'Vi',
+    speaker_yasuo: 'Yasuo',
+    speaker_lux: 'Lux',
+    speaker_ekko: 'Ekko',
+
+    // ===== DIALOGUES: opening =====
+    story_open_0: '...Wake up. Can you hear me?',
+    story_open_1: 'I am Ahri. Or rather, I was Ahri — a nine-tailed fox spirit from another world. Our world was called Runeterra. And this... is Teyvat.',
+    story_open_2: 'Hey!! Wake up, Traveler!! I\'m Paimon — uh, well, your guide! Use WASD to move, mouse to attack — I\'ll explain the rest on the way!',
+    story_open_3: 'Five powers are resonating inside you... Those are gifts left by five idiots. When you\'re ready, I\'ll tell you who they are.',
+
+    // ===== DIALOGUES: alice =====
+    story_alice_1: 'Did you hear that? Ahri\'s voice. She was the first Runeterra hero to cross the rift into Teyvat. Five years later, Jinx came. Then Vi, Yasuo, Lux... one after another, all for the same cause.',
+    story_alice_2: 'Jinx wanted to blow the rift up — she nearly leveled half the plains. Vi tried punching the rift shut — she punched for three days and nights, and the rift only grew wider. But she said: "At least I tried."',
+    story_alice_3: 'Yasuo was the quietest one. He didn\'t say anything — just kept slashing at the rift with his blade, over and over. Later I learned — in his world, he was falsely accused of killing his master. He didn\'t come to Teyvat to be a hero. He came to find a place where he could atone.',
+    story_alice_4: 'Of the five heroes, only Lux\'s light magic could resonate with the rift. She found a way to seal it — but she couldn\'t do it alone. She needed the power of the other four, plus a Traveler from Teyvat. That Traveler was named Lumine.',
+    story_alice_5: 'Lumine — she sealed herself inside the rift. It wasn\'t forced; she chose to. She said Teyvat\'s wounds should be borne by someone from Teyvat. Lux cried the entire night. The next morning, the tower stood.',
+    story_alice_6: 'The rift is closing... I can feel it. Those echoes inside you — they\'re growing warm now, no longer the cold of the Void. Thank you. Runeterra and Teyvat... perhaps they were always two shards of the same world.',
+
+    // ===== DIALOGUES: ending =====
+    story_end_0: 'The moment the seal was complete, you heard five voices.',
+    story_end_1: 'It\'s finally over. Tell the next nine-tailed fox for me — charm is not a weapon, it\'s a way to understand the hearts of others.',
+    story_end_2: 'Hey! That "blow up the rift" idea was pretty good, right? Okay, okay, next time I\'ll say hi before I blow stuff up. If there is a next time.',
+    story_end_3: 'Hey, fists can\'t solve everything — but they can at least make the problem a little smaller. The rest... is up to you.',
+    story_end_4: 'The wind remembers every one who falls in battle. And every one who rises. You — you\'re all the latter.',
+    story_end_5: 'Light never walks alone. It needs darkness to be seen, and companions to carry it forward. Thank you — for catching my light.',
+    story_end_6: 'The five voices faded. Lumine stood before you, and smiled at last.',
+    story_end_7: 'They\'ve returned to Runeterra. It\'s time for us to go home.',
+
+    // ===== STORY_LINES (loading screen lore) =====
+    story_load_1: 'You awaken from chaos. Beneath you is an unfamiliar grassland; above you, a violet rift tears the sky apart. A voice echoes in your mind — ethereal, alluring, with a fox\'s cunning: "You\'ve finally come... new Traveler. I\'m Ahri, from Runeterra. Or rather — I was Ahri."',
+    story_load_2: 'A small white figure floats in front of you. "I\'m Paimon!" She tries hard to look dependable. "Five powers are resonating inside you — gifts left by five idiots from another world. They crossed the rift into Teyvat one after another, all for the same purpose. But don\'t ask yet — first you need to survive!"',
+    story_load_3: '"Ahri was the first to come." Paimon floats beside you, her tone suddenly serious. "She used her charm to try to pacify the Void creatures in the rift. But the rift was too strong — her magic backfired. Three of her nine tails were severed. That\'s why her power inside you is the most unstable — but also the fastest."',
+    story_load_4: 'Runes not of this world are etched into the monster\'s body. Alice — a pink-haired adventurer — kneels to examine the corpse: "This is a Runeterra sealing formula. When Jinx came, she carved tracking runes into every monster. She called it \'making it easier to settle scores later.\'" Alice gives a bitter smile. "She always makes serious things seem like a game."',
+    story_load_5: 'A Void spire pierces the horizon. Paimon stops and says quietly: "That tower was built by Lux. She used the light element to compress the rift into the shape of a tower — a prison that can hold the Void, but needs someone to guard it." She pauses. "The one guarding it is named Lumine. She\'s a Traveler from Teyvat. Just like you. And now — she\'s barely holding on."',
+    story_load_6: 'Deep in the cavern, lava paints the walls red. The murals depict five figures — a nine-tailed fox spirit, a skinny shadow carrying guns and cannons, a warrior with burning fists, a lone wanderer holding a blade, a mage cradling light. "They were the first Rift Expedition." Paimon says softly.',
+    story_load_7: '"Vi was the third to come. Piltover\'s Enforcer from Runeterra." Paimon traces the fist marks on the mural. "She wanted to punch the rift shut with brute force. She punched for three days and nights. The rift didn\'t close — but it didn\'t spread further either. She bought everyone time. Later, even with both hands shattered, she was still smiling, saying \'At least I tried.\'"',
+    story_load_8: '"Yasuo was the quietest. When he arrived, he said nothing — just kept slashing at the edges of the rift with his sword, over and over." Paimon\'s voice drops. "Later I learned — in his world, he was framed for killing his master. He didn\'t come to Teyvat to be a hero, but to find a place where he could atone. He believed he didn\'t deserve to be remembered."',
+    story_load_9: '"Lux was the last to come — and the only one who found a way to seal it." Paimon points to the center of the mural, where a line of light connects all five figures. "She discovered: the rift is a crack between the Void and the living world, and it needs five powers of different natures acting together to seal it. Cunning, frenzy, tenacity, solitude, warmth — she needed the other four."',
+    story_load_10: 'The tower doors open before you. Inside, there are no monsters — only an endless staircase and five voices echoing through the air. "Traveler, you\'ve finally come." That was Ahri. "We\'ve waited a thousand years." That was Vi. "Lumine is still up there." That was Lux. A low rumble comes from the top of the tower. Once. Twice. Like a heartbeat.',
+    story_load_11: 'The top of the tower. A woman floats within a crystal — Lumine. Half her body is flesh and blood, half is Void. "A thousand years ago, I walked here with five warriors from Runeterra." Her voice sounds as if from very far away. "Lux said: someone needs to stay behind as the anchor. Ahri said: I\'ll do it. Jinx said: let\'s draw straws. Vi said: I\'m the toughest. Yasuo said: let me atone."',
+    story_load_12: '"In the end, I was the one who jumped." Lumine opens her human eye. "Because I\'m Teyvatan — Teyvat\'s rift should be guarded by someone from Teyvat. The five of them gave their power to me, then the rift hurled them back to Runeterra. They can\'t come back. But they left their power behind — the five echoes I sent out. They\'re inside you now."',
+    story_load_13: '"Now the rift is cracking open again." Lumine raises her hand, and the entire tower begins to shake. "You need to use those five powers to seal it again. Ahri\'s cunning to beguile it. Jinx\'s frenzy to terrify it. Vi\'s tenacity to make it recoil. Yasuo\'s solitude to make it lose its way. Lux\'s light — to heal it."',
+    story_load_14: 'Five powers erupt inside you at once. You see them — Ahri smiling, Jinx waving, Vi pumping her fist, Yasuo nodding, Lux weeping. "Our mission is complete," Ahri says. "The rest is up to you, Traveler," Lux says. Light swallows everything.',
+    story_load_15: 'You wake lying on the grass. The sky has no rift. Paimon is asleep on your chest. You can feel the five echoes still there — faint but warm, like five old friends leaning against your shoulders. In the distance, the Void spire has vanished. But where it once stood, a flower blooms. A flower you cannot name. A golden flower.',
+
+    // ===== STAGE_ENDINGS =====
+    stage_end_1_1_0: 'The grassland breeze brushes your face. You feel the five powers inside you growing slightly warm.',
+    stage_end_1_1_1: 'The first stage is complete. The charm power I left behind is still unstable — the road ahead will be harder. But you\'ve proven yourself worthy.',
+    stage_end_1_1_2: 'That tower... Lux built it, didn\'t she. She really is amazing. But she must have been so lonely — carrying all that light by herself.',
+    stage_end_1_1_3: '—— 1-1 Rift Awakening · Cleared ——',
+    stage_end_1_2_0: 'Hey! I can feel you using my fists! Well, not my actual fists — but that "just smash it and see what happens" attitude? I like it.',
+    stage_end_1_2_1: 'The people on the murals — the five heroes of Runeterra — they really existed. Their power is still alive inside you.',
+    stage_end_1_2_2: 'The road ahead won\'t get easier. But solitude is a swordsman\'s constant companion. You don\'t need to become anyone — just being yourself is enough.',
+    stage_end_1_2_3: '—— 1-2 Forgotten Tower · Cleared ——',
+    stage_end_1_3_0: 'The seal is complete. I can feel the rift healing — it\'s growing warm. No longer the cold of the Void.',
+    stage_end_1_3_1: 'Whoa! We actually did it?! Five people plus one Traveler — sounds like a weird band. I love it!',
+    stage_end_1_3_2: 'Thank you. Warriors of Runeterra, Traveler of Teyvat. The rift is sealed — it should hold for at least a thousand years. It\'s time to go home.',
+    stage_end_1_3_3: 'The five echoes gradually fall silent. You lie on the grass, the sky clear and pure. A golden flower blooms where the tower once stood.',
+    stage_end_1_3_4: '—— 1-3 Millennium Promise · Cleared ——',
+    stage_end_1_4_0: 'The mist ahead slowly clears... A new adventure awaits.',
+    stage_end_1_4_1: '—— 1-4 ??? · Cleared ——',
+
     speaker_unknown: '???',
   }
 };

@@ -286,7 +286,7 @@ function ekkoR() { sayQuote("ekko","r");
   // 移动到旧位置
   player.x = oldX; player.y = oldY;
   player.hp = Math.min(player.maxHp, player.hp + 40); // 回血
-  addText(player.x, player.y - 30, '+40 HP', '#69f0ae', 18, 1.0);
+  addText(player.x, player.y - 30, _('fight_heal', {hp: 40}), '#69f0ae', 18, 1.0);
   fxRings.push({ x: player.x, y: player.y, r: 10, maxR: dmgArea, t: 0, dur: .5, color: '#4dd0e1', hit: new Set(), dmg: 0, elem: null, visual: true });
   fxGrounds.push({ x: player.x, y: player.y, maxR: dmgArea, t: 0, dur: .6, color: '#4dd0e1' });
   burst(player.x, player.y, '#fff', 25, 250);
@@ -341,7 +341,7 @@ function tryAttack() {
 function ahriAttack() {
   const swingMult = player._swingCdMult || 1;
   player.swingCd = 0.45 * swingMult; player.swingT = 0.15; // 攻速 0.55→0.45（更快）
-  const dmg = 13 * player.stats.atk; // 伤害 10→13
+  const dmg = 13 * player.stats.atk * (1 + ((player.weaponLevels[weaponType] || 1) - 1) * 0.15);
   let target = null, bd = 420; // 索敌 350→420
   for (const e of slimes) { if (!e.dead) { const d = dist(player.x, player.y, e.x, e.y); if (d < bd) { bd = d; target = e; } } }
   const a = target ? Math.atan2(target.y - player.y, target.x - player.x) : player.facing;
@@ -362,13 +362,13 @@ function jinxAttack() {
     player.swingCd = 0.24 * swingMult; player.swingT = 0.08;
     const a = player.facing + rand(-0.15, 0.15);
     const fx = Math.cos(a), fy = Math.sin(a);
-    arrows.push({ x: player.x + fx * 16, y: player.y + fy * 16, vx: fx * 600, vy: fy * 600, dmg: 5 * player.stats.atk, t: 0, elem: null, _jinxAA: true });
+	    arrows.push({ x: player.x + fx * 16, y: player.y + fy * 16, vx: fx * 600, vy: fy * 600, dmg: 5 * player.stats.atk * (1 + ((player.weaponLevels[weaponType] || 1) - 1) * 0.15), t: 0, elem: null, _jinxAA: true });
     // ★ VFX MAX: 枪口火花
     for (let i = 0; i < 5; i++) particles.push({ x: player.x + fx * 20, y: player.y + fy * 20, vx: fx * rand(30, 80) + rand(-20, 20), vy: fy * rand(30, 80) + rand(-20, 20), life: .08, max: .08, size: rand(2, 3), color: '#ffcc80', grav: 0 });
   } else {
     player.swingCd = 0.65 * swingMult; player.swingT = 0.2;
     const fx = Math.cos(player.facing), fy = Math.sin(player.facing);
-    arrows.push({ x: player.x + fx * 20, y: player.y + fy * 20, vx: fx * 400, vy: fy * 400, dmg: 14 * player.stats.atk, t: 0, elem: 'pyro', _jinxRocket: true });
+	    arrows.push({ x: player.x + fx * 20, y: player.y + fy * 20, vx: fx * 400, vy: fy * 400, dmg: 14 * player.stats.atk * (1 + ((player.weaponLevels[weaponType] || 1) - 1) * 0.15), t: 0, elem: 'pyro', _jinxRocket: true });
     // ★ VFX MAX: 火箭发射
     burst(player.x + fx * 25, player.y + fy * 25, '#ff5252', 10, 100);
     for (let i = 0; i < 12; i++) particles.push({ x: player.x + fx * 22, y: player.y + fy * 22, vx: rand(-60, 60) + fx * 30, vy: rand(-60, 60) + fy * 30, life: .2, max: .2, size: rand(3, 6), color: '#ff5252', grav: -10 });
@@ -382,7 +382,7 @@ function viAttack() {
   player.swingCd = 0.4 * swingMult; player.swingT = 0.22;
   player._viCombo = ((player._viCombo || 0) % 3) + 1;
   const comboMult = player._viCombo === 2 ? 1.25 : player._viCombo === 3 ? 1.75 : 1;
-  const dmg = 8 * player.stats.atk * comboMult;
+  const dmg = 8 * player.stats.atk * comboMult * (1 + ((player.weaponLevels[weaponType] || 1) - 1) * 0.15);
   const fx = Math.cos(player.facing), fy = Math.sin(player.facing);
   // ★ VFX MAX: 拳击冲击
   burst(player.x + fx * 30, player.y + fy * 30, '#ffab40', player._viCombo === 3 ? 15 : 6, player._viCombo === 3 ? 150 : 80);
@@ -441,7 +441,7 @@ function tryBurst() {
 function yasuoAttack() {
   const swingMult = player._swingCdMult || 1;
   player.swingCd = 0.35 * swingMult; player.swingT = 0.18;
-  const dmg = 15 * player.stats.atk;
+  const dmg = 15 * player.stats.atk * (1 + ((player.weaponLevels[weaponType] || 1) - 1) * 0.15);
   const fx = Math.cos(player.facing), fy = Math.sin(player.facing);
   const rng = 110;
   for (const e of slimes) {
@@ -525,7 +525,7 @@ function yasuoR() { sayQuote("yasuo","r");
 function luxAttack() {
   const swingMult = player._swingCdMult || 1;
   player.swingCd = 0.65 * swingMult; player.swingT = 0.15;
-  const dmg = 11 * player.stats.atk;
+  const dmg = 11 * player.stats.atk * (1 + ((player.weaponLevels[weaponType] || 1) - 1) * 0.15);
   const fx = Math.cos(player.facing), fy = Math.sin(player.facing);
   arrows.push({ x: player.x + fx * 18, y: player.y + fy * 18, vx: fx * 550, vy: fy * 550, dmg, t: 0, elem: null, _luxAA: true });
   // 光弹拖尾
@@ -537,7 +537,7 @@ function luxAttack() {
 function ekkoAttack() {
   const swingMult = player._swingCdMult || 1;
   player.swingCd = 0.5 * swingMult; player.swingT = 0.16;
-  let dmg = 12 * player.stats.atk;
+  let dmg = 12 * player.stats.atk * (1 + ((player.weaponLevels[weaponType] || 1) - 1) * 0.15);
   // E 强化普攻
   if (player._ekkoEmpowered) {
     dmg += player._ekkoEmpowerDmg;
