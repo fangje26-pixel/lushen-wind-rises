@@ -115,7 +115,19 @@ const SHOP_ITEMS = [
 	  { id: 's_magfinder', name: _('shopitem_magfinder_name'), desc: _('shopitem_magfinder_desc'), cost: 500, icon: '🔍', apply() { player.stats.artifactFind += 0.30; player.stats.goldMult += 0.20; } },
 	  // 圣遗物
 	  { id: 's_artifact', name: _('shopitem_artifact_name'), desc: _('shopitem_artifact_desc'), cost: 500, icon: '💠', apply() { const art = generateArtifact('purple'); const result = tryEquipArtifact(art); if (result.soldGold > 0) gold += result.soldGold; } },
-];
+	  // ★ 后期装备（v3.3 新增）
+	  { id: 's_bork',     name: _('shopitem_bork_name'), desc: _('shopitem_bork_desc'),         cost: 900, icon: '🗡', apply() { player.stats.atk *= 1.25; player.stats.omnivamp += 0.10; player.stats.bork = 1; } },
+	  { id: 's_trinity',  name: _('shopitem_trinity_name'), desc: _('shopitem_trinity_desc'),   cost: 950, icon: '✨', apply() { player.stats.atk *= 1.20; player.stats.speed *= 1.15; player._swingCdMult = (player._swingCdMult || 1) * 0.85; } },
+	  { id: 's_voidstaff',name: _('shopitem_voidstaff_name'), desc: _('shopitem_voidstaff_desc'), cost: 850, icon: '🔮', apply() { player.stats.skill *= 1.4; player.stats.pen = (player.stats.pen || 0) + 0.25; } },
+	  { id: 's_morello',  name: _('shopitem_morello_name'), desc: _('shopitem_morello_desc'),   cost: 700, icon: '📗', apply() { player.stats.skill *= 1.3; player.maxHp += 40; player.hp = Math.min(player.maxHp, player.hp + 40); } },
+	  { id: 's_rylai',    name: _('shopitem_rylai_name'), desc: _('shopitem_rylai_desc'),       cost: 750, icon: '💎', apply() { player.stats.skill *= 1.25; player.stats.rylai = 1; } },
+	  { id: 's_thornmail',name: _('shopitem_thornmail_name'), desc: _('shopitem_thornmail_desc'), cost: 800, icon: '🛡', apply() { player.stats.guard = (player.stats.guard || 0) + 0.25; player.stats.thornmail = 1; } },
+	  { id: 's_spirit',   name: _('shopitem_spirit_name'), desc: _('shopitem_spirit_desc'),     cost: 850, icon: '💚', apply() { player.maxHp += 80; player.hp = Math.min(player.maxHp, player.hp + 80); player.stats.regen += 3; player.stats.healAmp = (player.stats.healAmp || 0) + 0.25; } },
+	  { id: 's_warmog',   name: _('shopitem_warmog_name'), desc: _('shopitem_warmog_desc'),     cost: 1000, icon: '❤', apply() { player.maxHp += 120; player.hp = Math.min(player.maxHp, player.hp + 120); player.stats.regen += 5; } },
+	  { id: 's_phantom',  name: _('shopitem_phantom_name'), desc: _('shopitem_phantom_desc'),   cost: 750, icon: '💨', apply() { player.stats.crit += 0.15; player.stats.speed *= 1.12; player._swingCdMult = (player._swingCdMult || 1) * 0.80; } },
+	  { id: 's_titanic',  name: _('shopitem_titanic_name'), desc: _('shopitem_titanic_desc'),   cost: 800, icon: '🪓', apply() { player.maxHp += 60; player.hp = Math.min(player.maxHp, player.hp + 60); player.stats.atk *= 1.15; player.stats.cleave = 1; } },
+	  { id: 's_nashor',   name: _('shopitem_nashor_name'), desc: _('shopitem_nashor_desc'),     cost: 750, icon: '🗡', apply() { player._swingCdMult = (player._swingCdMult || 1) * 0.75; player.stats.skill *= 1.20; } },
+	];
 let shopRefreshCost = 100; // 刷新商店费用（首次100，每次+50）
 function pickShopDisplay() {
   const avail = SHOP_ITEMS.filter(s => !shopPurchased.includes(s.id));
@@ -178,6 +190,13 @@ const UPGRADES = [
   { id: 'lucky',      name: _('upg_lucky_name'), desc: _('upg_lucky_desc'),           color: '#ffd54f', icon: '🍀', rarity: 'common', minWave: 1, apply() { player.stats.goldMult += 0.30; } },
   { id: 'hoarder',    name: _('upg_hoarder_name'), desc: _('upg_hoarder_desc'), color: '#ff8f00', icon: '🏆', rarity: 'rare', minWave: 5, apply() { player.stats.artifactFind += 0.25; player.stats.goldMult += 0.25; } },
   { id: 'midas',      name: _('upg_midas_name'), desc: _('upg_midas_desc'), color: '#ff8f00', icon: '👑', rarity: 'legend', minWave: 8, apply() { player.stats.goldMult += 0.60; player.stats.artifactFind += 0.20; } },
+  // === v3.3 后期传说（wave >= 10-12）===
+  { id: 'colossus',    name: _('upg_colossus_name'), desc: _('upg_colossus_desc'),       color: '#ff8f00', icon: '🦍', rarity: 'legend', minWave: 10, apply() { player.maxHp += 80; player.hp = Math.min(player.maxHp, player.hp + 80); player.stats.guard = (player.stats.guard || 0) + 0.15; } },
+  { id: 'sorcery',     name: _('upg_sorcery_name'), desc: _('upg_sorcery_desc'),         color: '#b388ff', icon: '🔮', rarity: 'legend', minWave: 10, apply() { player.stats.skill *= 1.50; player.stats.energyGain *= 1.30; } },
+  { id: 'berserk',     name: _('upg_berserk_name'), desc: _('upg_berserk_desc'),         color: '#ef5350', icon: '💢', rarity: 'legend', minWave: 10, apply() { player._swingCdMult = (player._swingCdMult || 1) * 0.65; player.stats.crit += 0.10; } },
+  { id: 'apocalypse',  name: _('upg_apocalypse_name'), desc: _('upg_apocalypse_desc'),   color: '#ff5252', icon: '💀', rarity: 'legend', minWave: 12, apply() { player.stats.atk *= 1.35; player.stats.skill *= 1.35; } },
+  { id: 'immortal',    name: _('upg_immortal_name'), desc: _('upg_immortal_desc'),       color: '#ffd54f', icon: '✨', rarity: 'legend', minWave: 12, apply() { if (!player._gaActive) player._gaActive = true; else player.maxHp += 100; player.hp = Math.min(player.maxHp, player.hp + 100); } },
+  { id: 'avarice',     name: _('upg_avarice_name'), desc: _('upg_avarice_desc'),         color: '#ffd54f', icon: '💰', rarity: 'legend', minWave: 12, apply() { player.stats.goldMult = (player.stats.goldMult || 1) * 3; } },
 ];
 function offerUpgrades() {
   // 筛选：未选取 + 满足最低波次

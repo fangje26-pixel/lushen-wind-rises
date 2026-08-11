@@ -53,9 +53,11 @@ function saveWeapons() {
 let challengeActive = false;
 let challengeElite = null;
 let challengeRewardPending = false; // ★ 挑战奖励待领取
+let challengeUsedThisWave = false; // ★ 每波限一次
 function challengeRift() {
-  if (challengeActive || !waveChests.length || portal) return;
+  if (challengeActive || challengeUsedThisWave || !waveChests.length || portal) return;
   challengeActive = true;
+  challengeUsedThisWave = true;
   // 召唤强化精英
   const types = caveSceneActive ? ['rock_helm_king', 'pyro_mage', 'frost_shaman', 'lava'] : ['big', 'pyro_mage', 'bomb'];
   const type = types[Math.floor(Math.random() * types.length)];
@@ -130,7 +132,7 @@ function startGame() {
   player._activeSetBonuses = [];
   npcs.length = 0; aliceSpawnedWaves.length = 0;
   crisisActive = null; crisisCd = 0;
-  challengeActive = false; challengeElite = null; challengeRewardPending = false; // ★ 重置挑战状态
+  challengeActive = false; challengeElite = null; challengeRewardPending = false; challengeUsedThisWave = false; // ★ 重置挑战状态
   // 每日挑战修饰符
   if (dailySeed) {
     dailyModifier = getDailyModifier();

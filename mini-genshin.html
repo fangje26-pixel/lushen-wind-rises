@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>撸神 · 风起之地</title>
+<title>撸神 · 风起之地 / Lu Shen · Where Winds Rise</title>
 <!-- v2026.08.11-lushen-ui -->
 <style>
   html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#1a2b1f;}
@@ -174,7 +174,7 @@ const SFX = {
   portal() { tone(120, 600, .6, 'sine', .22); noise(.25, .15, 600); tone(400, 100, .5, 'triangle', .14, .08); }, // 传送门
 };
 
-/* --- src/12_i18n.js (1042 lines) --- */
+/* --- src/12_i18n.js (1080 lines) --- */
 // ============================================================
 // 12_i18n.js — 中英文切换系统
 // ============================================================
@@ -239,7 +239,7 @@ var I18N = {
     menu_title: '撸 神',
     menu_subtitle: '· LOL × 原神 · 迷你开放世界动作 Roguelike ·',
     menu_start: '— 点击任意处，开始冒险 —',
-    menu_version: 'v3.0 · 撸神 · 风起之地 — 三章轮回',
+    menu_version: 'v3.3 · 撸神 · 风起之地 — 四章轮回',
     menu_stage_unlock: '通关{stage}解锁',
     menu_daily_btn: '📅 每日挑战',
     menu_skill_tree_btn: '⭐ 技能树',
@@ -387,6 +387,18 @@ var I18N = {
     shopitem_artifact_name: '圣遗物秘匣', shopitem_artifact_desc: '随机紫色圣遗物',
     shopitem_shoprefreshed: '商店已刷新！',
     shopitem_buy: '购买: {name}',
+    // v3.3 新增后期装备
+    shopitem_bork_name: '破败王者之刃', shopitem_bork_desc: 'ATK+25% 吸血+10% 普攻6%当前HP',
+    shopitem_trinity_name: '三相之力', shopitem_trinity_desc: 'ATK+20% 移速+15% 攻速+15%',
+    shopitem_voidstaff_name: '虚空之杖', shopitem_voidstaff_desc: '技能+40% 穿透+25%',
+    shopitem_morello_name: '莫雷洛秘典', shopitem_morello_desc: '技能+30% HP+40',
+    shopitem_rylai_name: '瑞莱的冰晶节杖', shopitem_rylai_desc: '技能+25% 技能减速敌人',
+    shopitem_thornmail_name: '荆棘之甲', shopitem_thornmail_desc: '减伤+25% 反弹15%伤害',
+    shopitem_spirit_name: '振奋盔甲', shopitem_spirit_desc: 'HP+80 回复+3/s 治疗+25%',
+    shopitem_warmog_name: '狂徒铠甲', shopitem_warmog_desc: 'HP+120 回复+5/s',
+    shopitem_phantom_name: '幻影之舞', shopitem_phantom_desc: '暴击+15% 移速+12% 攻速+20%',
+    shopitem_titanic_name: '巨型九头蛇', shopitem_titanic_desc: 'HP+60 ATK+15% 普攻溅射',
+    shopitem_nashor_name: '纳什之牙', shopitem_nashor_desc: '攻速+25% 技能+20%',
 
     // ===== Upgrades (01_data.js) =====
     upg_atk_name: '征服者', upg_atk_desc: '普攻伤害 +40%',
@@ -413,6 +425,13 @@ var I18N = {
     upg_lucky_name: '幸运之星', upg_lucky_desc: '金币获取 +30%',
     upg_hoarder_name: '囤宝狂魔', upg_hoarder_desc: '圣遗物掉率 +25% 金币 +25%',
     upg_midas_name: '迈达斯之手', upg_midas_desc: '金币获取 +60% 圣遗物掉率 +20%',
+    // v3.3 后期传说
+    upg_colossus_name: '巨像', upg_colossus_desc: 'HP +80，减伤 +15%',
+    upg_sorcery_name: '巫术', upg_sorcery_desc: '技能伤害 +50%，能量获取 +30%',
+    upg_berserk_name: '狂暴', upg_berserk_desc: '攻速 +35%，暴击率 +10%',
+    upg_apocalypse_name: '天启', upg_apocalypse_desc: '攻击力 +35%，技能伤害 +35%',
+    upg_immortal_name: '不朽', upg_immortal_desc: '获得一次复活（已有则HP+100）',
+    upg_avarice_name: '贪婪', upg_avarice_desc: '金币获取 ×3',
 
     // ===== Artifact Slots (01_data.js) =====
     artslot_flower: '生之花',
@@ -743,7 +762,7 @@ var I18N = {
     menu_title: 'Lu Shen',
     menu_subtitle: '· LOL × Genshin · Open World Action Roguelike ·',
     menu_start: '— Click Anywhere to Begin —',
-    menu_version: 'v3.0 · Lu Shen · Where Winds Rise — Three Chapters',
+    menu_version: 'v3.3 · Lu Shen · Where Winds Rise — Four Chapters',
     menu_stage_unlock: 'Clear {stage} to Unlock',
     menu_daily_btn: '📅 Daily Challenge',
     menu_skill_tree_btn: '⭐ Skill Tree',
@@ -891,6 +910,18 @@ var I18N = {
     shopitem_artifact_name: 'Artifact Casket', shopitem_artifact_desc: 'Random Purple Artifact',
     shopitem_shoprefreshed: 'Shop Refreshed!',
     shopitem_buy: 'Bought: {name}',
+    // v3.3 new late-game items
+    shopitem_bork_name: 'Blade of the Ruined King', shopitem_bork_desc: 'ATK+25% Omnivamp+10% AA 6%HP',
+    shopitem_trinity_name: 'Trinity Force', shopitem_trinity_desc: 'ATK+20% Speed+15% AS+15%',
+    shopitem_voidstaff_name: 'Void Staff', shopitem_voidstaff_desc: 'Skill+40% Pen+25%',
+    shopitem_morello_name: 'Morellonomicon', shopitem_morello_desc: 'Skill+30% HP+40',
+    shopitem_rylai_name: 'Rylai\'s Crystal Scepter', shopitem_rylai_desc: 'Skill+25% Skills slow',
+    shopitem_thornmail_name: 'Thornmail', shopitem_thornmail_desc: 'Guard+25% Reflect 15%',
+    shopitem_spirit_name: 'Spirit Visage', shopitem_spirit_desc: 'HP+80 Regen+3/s Heal+25%',
+    shopitem_warmog_name: 'Warmog\'s Armor', shopitem_warmog_desc: 'HP+120 Regen+5/s',
+    shopitem_phantom_name: 'Phantom Dancer', shopitem_phantom_desc: 'Crit+15% Speed+12% AS+20%',
+    shopitem_titanic_name: 'Titanic Hydra', shopitem_titanic_desc: 'HP+60 ATK+15% AA cleave',
+    shopitem_nashor_name: 'Nashor\'s Tooth', shopitem_nashor_desc: 'AS+25% Skill+20%',
 
     // ===== Upgrades =====
     upg_atk_name: 'Conqueror', upg_atk_desc: 'AA Damage +40%',
@@ -917,6 +948,13 @@ var I18N = {
     upg_lucky_name: 'Lucky Star', upg_lucky_desc: 'Gold Gain +30%',
     upg_hoarder_name: 'Hoarder', upg_hoarder_desc: 'Find +25% Gold +25%',
     upg_midas_name: 'Midas Touch', upg_midas_desc: 'Gold +60% Find +20%',
+    // v3.3 new legend upgrades
+    upg_colossus_name: 'Colossus', upg_colossus_desc: 'HP +80, Guard +15%',
+    upg_sorcery_name: 'Sorcery', upg_sorcery_desc: 'Skill DMG +50%, Energy +30%',
+    upg_berserk_name: 'Berserker', upg_berserk_desc: 'AS +35%, Crit +10%',
+    upg_apocalypse_name: 'Apocalypse', upg_apocalypse_desc: 'ATK +35%, Skill DMG +35%',
+    upg_immortal_name: 'Immortal', upg_immortal_desc: 'Gain revive (or HP+100 if owned)',
+    upg_avarice_name: 'Avarice', upg_avarice_desc: 'Gold Gain ×3',
 
     // ===== Artifact Slots =====
     artslot_flower: 'Flower of Life',
@@ -1218,7 +1256,7 @@ var I18N = {
   }
 };
 
-/* --- src/01_data.js (670 lines) --- */
+/* --- src/01_data.js (689 lines) --- */
 // ---------- 状态 ----------
 let state = 'menu'; // menu | play | pause | over
 function setState(s) { state = s; }
@@ -1336,7 +1374,19 @@ const SHOP_ITEMS = [
 	  { id: 's_magfinder', name: _('shopitem_magfinder_name'), desc: _('shopitem_magfinder_desc'), cost: 500, icon: '🔍', apply() { player.stats.artifactFind += 0.30; player.stats.goldMult += 0.20; } },
 	  // 圣遗物
 	  { id: 's_artifact', name: _('shopitem_artifact_name'), desc: _('shopitem_artifact_desc'), cost: 500, icon: '💠', apply() { const art = generateArtifact('purple'); const result = tryEquipArtifact(art); if (result.soldGold > 0) gold += result.soldGold; } },
-];
+	  // ★ 后期装备（v3.3 新增）
+	  { id: 's_bork',     name: _('shopitem_bork_name'), desc: _('shopitem_bork_desc'),         cost: 900, icon: '🗡', apply() { player.stats.atk *= 1.25; player.stats.omnivamp += 0.10; player.stats.bork = 1; } },
+	  { id: 's_trinity',  name: _('shopitem_trinity_name'), desc: _('shopitem_trinity_desc'),   cost: 950, icon: '✨', apply() { player.stats.atk *= 1.20; player.stats.speed *= 1.15; player._swingCdMult = (player._swingCdMult || 1) * 0.85; } },
+	  { id: 's_voidstaff',name: _('shopitem_voidstaff_name'), desc: _('shopitem_voidstaff_desc'), cost: 850, icon: '🔮', apply() { player.stats.skill *= 1.4; player.stats.pen = (player.stats.pen || 0) + 0.25; } },
+	  { id: 's_morello',  name: _('shopitem_morello_name'), desc: _('shopitem_morello_desc'),   cost: 700, icon: '📗', apply() { player.stats.skill *= 1.3; player.maxHp += 40; player.hp = Math.min(player.maxHp, player.hp + 40); } },
+	  { id: 's_rylai',    name: _('shopitem_rylai_name'), desc: _('shopitem_rylai_desc'),       cost: 750, icon: '💎', apply() { player.stats.skill *= 1.25; player.stats.rylai = 1; } },
+	  { id: 's_thornmail',name: _('shopitem_thornmail_name'), desc: _('shopitem_thornmail_desc'), cost: 800, icon: '🛡', apply() { player.stats.guard = (player.stats.guard || 0) + 0.25; player.stats.thornmail = 1; } },
+	  { id: 's_spirit',   name: _('shopitem_spirit_name'), desc: _('shopitem_spirit_desc'),     cost: 850, icon: '💚', apply() { player.maxHp += 80; player.hp = Math.min(player.maxHp, player.hp + 80); player.stats.regen += 3; player.stats.healAmp = (player.stats.healAmp || 0) + 0.25; } },
+	  { id: 's_warmog',   name: _('shopitem_warmog_name'), desc: _('shopitem_warmog_desc'),     cost: 1000, icon: '❤', apply() { player.maxHp += 120; player.hp = Math.min(player.maxHp, player.hp + 120); player.stats.regen += 5; } },
+	  { id: 's_phantom',  name: _('shopitem_phantom_name'), desc: _('shopitem_phantom_desc'),   cost: 750, icon: '💨', apply() { player.stats.crit += 0.15; player.stats.speed *= 1.12; player._swingCdMult = (player._swingCdMult || 1) * 0.80; } },
+	  { id: 's_titanic',  name: _('shopitem_titanic_name'), desc: _('shopitem_titanic_desc'),   cost: 800, icon: '🪓', apply() { player.maxHp += 60; player.hp = Math.min(player.maxHp, player.hp + 60); player.stats.atk *= 1.15; player.stats.cleave = 1; } },
+	  { id: 's_nashor',   name: _('shopitem_nashor_name'), desc: _('shopitem_nashor_desc'),     cost: 750, icon: '🗡', apply() { player._swingCdMult = (player._swingCdMult || 1) * 0.75; player.stats.skill *= 1.20; } },
+	];
 let shopRefreshCost = 100; // 刷新商店费用（首次100，每次+50）
 function pickShopDisplay() {
   const avail = SHOP_ITEMS.filter(s => !shopPurchased.includes(s.id));
@@ -1399,6 +1449,13 @@ const UPGRADES = [
   { id: 'lucky',      name: _('upg_lucky_name'), desc: _('upg_lucky_desc'),           color: '#ffd54f', icon: '🍀', rarity: 'common', minWave: 1, apply() { player.stats.goldMult += 0.30; } },
   { id: 'hoarder',    name: _('upg_hoarder_name'), desc: _('upg_hoarder_desc'), color: '#ff8f00', icon: '🏆', rarity: 'rare', minWave: 5, apply() { player.stats.artifactFind += 0.25; player.stats.goldMult += 0.25; } },
   { id: 'midas',      name: _('upg_midas_name'), desc: _('upg_midas_desc'), color: '#ff8f00', icon: '👑', rarity: 'legend', minWave: 8, apply() { player.stats.goldMult += 0.60; player.stats.artifactFind += 0.20; } },
+  // === v3.3 后期传说（wave >= 10-12）===
+  { id: 'colossus',    name: _('upg_colossus_name'), desc: _('upg_colossus_desc'),       color: '#ff8f00', icon: '🦍', rarity: 'legend', minWave: 10, apply() { player.maxHp += 80; player.hp = Math.min(player.maxHp, player.hp + 80); player.stats.guard = (player.stats.guard || 0) + 0.15; } },
+  { id: 'sorcery',     name: _('upg_sorcery_name'), desc: _('upg_sorcery_desc'),         color: '#b388ff', icon: '🔮', rarity: 'legend', minWave: 10, apply() { player.stats.skill *= 1.50; player.stats.energyGain *= 1.30; } },
+  { id: 'berserk',     name: _('upg_berserk_name'), desc: _('upg_berserk_desc'),         color: '#ef5350', icon: '💢', rarity: 'legend', minWave: 10, apply() { player._swingCdMult = (player._swingCdMult || 1) * 0.65; player.stats.crit += 0.10; } },
+  { id: 'apocalypse',  name: _('upg_apocalypse_name'), desc: _('upg_apocalypse_desc'),   color: '#ff5252', icon: '💀', rarity: 'legend', minWave: 12, apply() { player.stats.atk *= 1.35; player.stats.skill *= 1.35; } },
+  { id: 'immortal',    name: _('upg_immortal_name'), desc: _('upg_immortal_desc'),       color: '#ffd54f', icon: '✨', rarity: 'legend', minWave: 12, apply() { if (!player._gaActive) player._gaActive = true; else player.maxHp += 100; player.hp = Math.min(player.maxHp, player.hp + 100); } },
+  { id: 'avarice',     name: _('upg_avarice_name'), desc: _('upg_avarice_desc'),         color: '#ffd54f', icon: '💰', rarity: 'legend', minWave: 12, apply() { player.stats.goldMult = (player.stats.goldMult || 1) * 3; } },
 ];
 function offerUpgrades() {
   // 筛选：未选取 + 满足最低波次
@@ -3212,7 +3269,7 @@ function knock(e, fx, fy, power) {
   e.kx = Math.cos(a) * power; e.ky = Math.sin(a) * power;
 }
 
-/* --- src/07_update.js (859 lines) --- */
+/* --- src/07_update.js (862 lines) --- */
 // ---------- 特效 ----------
 function burst(x, y, color, n, speed) {
   for (let i = 0; i < n; i++) {
@@ -3236,6 +3293,9 @@ function startWave() {
   TRACE('startWave');
   wave++;
   globalWave++; // ★ 累计波次（跨关卡推进剧情）
+  challengeUsedThisWave = false; // ★ 重置每波挑战次数
+  // ★ 每波自动刷新商店（后期不会无东西可买）
+  pickShopDisplay();
   // 附魔波次递减
   if (player.enchant) { player.enchant.remaining--; if (player.enchant.remaining <= 0) player.enchant = null; }
   spawnQueue = Math.floor((4 + wave + Math.floor(wave / 2)) * STAGES[stage].spawnMult);
@@ -4073,7 +4133,7 @@ function update(dt) {
   updateWaves(dt);
 }
 
-/* --- src/08_gameflow.js (226 lines) --- */
+/* --- src/08_gameflow.js (228 lines) --- */
 // ---------- 交互系统 ----------
 function openChest(ch) {
   ch.opened = true;
@@ -4129,9 +4189,11 @@ function saveWeapons() {
 let challengeActive = false;
 let challengeElite = null;
 let challengeRewardPending = false; // ★ 挑战奖励待领取
+let challengeUsedThisWave = false; // ★ 每波限一次
 function challengeRift() {
-  if (challengeActive || !waveChests.length || portal) return;
+  if (challengeActive || challengeUsedThisWave || !waveChests.length || portal) return;
   challengeActive = true;
+  challengeUsedThisWave = true;
   // 召唤强化精英
   const types = caveSceneActive ? ['rock_helm_king', 'pyro_mage', 'frost_shaman', 'lava'] : ['big', 'pyro_mage', 'bomb'];
   const type = types[Math.floor(Math.random() * types.length)];
@@ -4206,7 +4268,7 @@ function startGame() {
   player._activeSetBonuses = [];
   npcs.length = 0; aliceSpawnedWaves.length = 0;
   crisisActive = null; crisisCd = 0;
-  challengeActive = false; challengeElite = null; challengeRewardPending = false; // ★ 重置挑战状态
+  challengeActive = false; challengeElite = null; challengeRewardPending = false; challengeUsedThisWave = false; // ★ 重置挑战状态
   // 每日挑战修饰符
   if (dailySeed) {
     dailyModifier = getDailyModifier();

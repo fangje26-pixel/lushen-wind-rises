@@ -16,7 +16,7 @@ HTML_TEMPLATE = '''<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>撸神 · 风起之地</title>
+<title>撸神 · 风起之地 / Lu Shen · Where Winds Rise</title>
 <!-- v2026.08.11-lushen-ui -->
 <style>
   html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#1a2b1f;}

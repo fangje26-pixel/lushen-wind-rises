@@ -62,7 +62,7 @@ var I18N = {
     menu_title: '撸 神',
     menu_subtitle: '· LOL × 原神 · 迷你开放世界动作 Roguelike ·',
     menu_start: '— 点击任意处，开始冒险 —',
-    menu_version: 'v3.0 · 撸神 · 风起之地 — 三章轮回',
+    menu_version: 'v3.3 · 撸神 · 风起之地 — 四章轮回',
     menu_stage_unlock: '通关{stage}解锁',
     menu_daily_btn: '📅 每日挑战',
     menu_skill_tree_btn: '⭐ 技能树',
@@ -210,6 +210,18 @@ var I18N = {
     shopitem_artifact_name: '圣遗物秘匣', shopitem_artifact_desc: '随机紫色圣遗物',
     shopitem_shoprefreshed: '商店已刷新！',
     shopitem_buy: '购买: {name}',
+    // v3.3 新增后期装备
+    shopitem_bork_name: '破败王者之刃', shopitem_bork_desc: 'ATK+25% 吸血+10% 普攻6%当前HP',
+    shopitem_trinity_name: '三相之力', shopitem_trinity_desc: 'ATK+20% 移速+15% 攻速+15%',
+    shopitem_voidstaff_name: '虚空之杖', shopitem_voidstaff_desc: '技能+40% 穿透+25%',
+    shopitem_morello_name: '莫雷洛秘典', shopitem_morello_desc: '技能+30% HP+40',
+    shopitem_rylai_name: '瑞莱的冰晶节杖', shopitem_rylai_desc: '技能+25% 技能减速敌人',
+    shopitem_thornmail_name: '荆棘之甲', shopitem_thornmail_desc: '减伤+25% 反弹15%伤害',
+    shopitem_spirit_name: '振奋盔甲', shopitem_spirit_desc: 'HP+80 回复+3/s 治疗+25%',
+    shopitem_warmog_name: '狂徒铠甲', shopitem_warmog_desc: 'HP+120 回复+5/s',
+    shopitem_phantom_name: '幻影之舞', shopitem_phantom_desc: '暴击+15% 移速+12% 攻速+20%',
+    shopitem_titanic_name: '巨型九头蛇', shopitem_titanic_desc: 'HP+60 ATK+15% 普攻溅射',
+    shopitem_nashor_name: '纳什之牙', shopitem_nashor_desc: '攻速+25% 技能+20%',
 
     // ===== Upgrades (01_data.js) =====
     upg_atk_name: '征服者', upg_atk_desc: '普攻伤害 +40%',
@@ -236,6 +248,13 @@ var I18N = {
     upg_lucky_name: '幸运之星', upg_lucky_desc: '金币获取 +30%',
     upg_hoarder_name: '囤宝狂魔', upg_hoarder_desc: '圣遗物掉率 +25% 金币 +25%',
     upg_midas_name: '迈达斯之手', upg_midas_desc: '金币获取 +60% 圣遗物掉率 +20%',
+    // v3.3 后期传说
+    upg_colossus_name: '巨像', upg_colossus_desc: 'HP +80，减伤 +15%',
+    upg_sorcery_name: '巫术', upg_sorcery_desc: '技能伤害 +50%，能量获取 +30%',
+    upg_berserk_name: '狂暴', upg_berserk_desc: '攻速 +35%，暴击率 +10%',
+    upg_apocalypse_name: '天启', upg_apocalypse_desc: '攻击力 +35%，技能伤害 +35%',
+    upg_immortal_name: '不朽', upg_immortal_desc: '获得一次复活（已有则HP+100）',
+    upg_avarice_name: '贪婪', upg_avarice_desc: '金币获取 ×3',
 
     // ===== Artifact Slots (01_data.js) =====
     artslot_flower: '生之花',
@@ -566,7 +585,7 @@ var I18N = {
     menu_title: 'Lu Shen',
     menu_subtitle: '· LOL × Genshin · Open World Action Roguelike ·',
     menu_start: '— Click Anywhere to Begin —',
-    menu_version: 'v3.0 · Lu Shen · Where Winds Rise — Three Chapters',
+    menu_version: 'v3.3 · Lu Shen · Where Winds Rise — Four Chapters',
     menu_stage_unlock: 'Clear {stage} to Unlock',
     menu_daily_btn: '📅 Daily Challenge',
     menu_skill_tree_btn: '⭐ Skill Tree',
@@ -714,6 +733,18 @@ var I18N = {
     shopitem_artifact_name: 'Artifact Casket', shopitem_artifact_desc: 'Random Purple Artifact',
     shopitem_shoprefreshed: 'Shop Refreshed!',
     shopitem_buy: 'Bought: {name}',
+    // v3.3 new late-game items
+    shopitem_bork_name: 'Blade of the Ruined King', shopitem_bork_desc: 'ATK+25% Omnivamp+10% AA 6%HP',
+    shopitem_trinity_name: 'Trinity Force', shopitem_trinity_desc: 'ATK+20% Speed+15% AS+15%',
+    shopitem_voidstaff_name: 'Void Staff', shopitem_voidstaff_desc: 'Skill+40% Pen+25%',
+    shopitem_morello_name: 'Morellonomicon', shopitem_morello_desc: 'Skill+30% HP+40',
+    shopitem_rylai_name: 'Rylai\'s Crystal Scepter', shopitem_rylai_desc: 'Skill+25% Skills slow',
+    shopitem_thornmail_name: 'Thornmail', shopitem_thornmail_desc: 'Guard+25% Reflect 15%',
+    shopitem_spirit_name: 'Spirit Visage', shopitem_spirit_desc: 'HP+80 Regen+3/s Heal+25%',
+    shopitem_warmog_name: 'Warmog\'s Armor', shopitem_warmog_desc: 'HP+120 Regen+5/s',
+    shopitem_phantom_name: 'Phantom Dancer', shopitem_phantom_desc: 'Crit+15% Speed+12% AS+20%',
+    shopitem_titanic_name: 'Titanic Hydra', shopitem_titanic_desc: 'HP+60 ATK+15% AA cleave',
+    shopitem_nashor_name: 'Nashor\'s Tooth', shopitem_nashor_desc: 'AS+25% Skill+20%',
 
     // ===== Upgrades =====
     upg_atk_name: 'Conqueror', upg_atk_desc: 'AA Damage +40%',
@@ -740,6 +771,13 @@ var I18N = {
     upg_lucky_name: 'Lucky Star', upg_lucky_desc: 'Gold Gain +30%',
     upg_hoarder_name: 'Hoarder', upg_hoarder_desc: 'Find +25% Gold +25%',
     upg_midas_name: 'Midas Touch', upg_midas_desc: 'Gold +60% Find +20%',
+    // v3.3 new legend upgrades
+    upg_colossus_name: 'Colossus', upg_colossus_desc: 'HP +80, Guard +15%',
+    upg_sorcery_name: 'Sorcery', upg_sorcery_desc: 'Skill DMG +50%, Energy +30%',
+    upg_berserk_name: 'Berserker', upg_berserk_desc: 'AS +35%, Crit +10%',
+    upg_apocalypse_name: 'Apocalypse', upg_apocalypse_desc: 'ATK +35%, Skill DMG +35%',
+    upg_immortal_name: 'Immortal', upg_immortal_desc: 'Gain revive (or HP+100 if owned)',
+    upg_avarice_name: 'Avarice', upg_avarice_desc: 'Gold Gain ×3',
 
     // ===== Artifact Slots =====
     artslot_flower: 'Flower of Life',

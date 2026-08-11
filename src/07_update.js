@@ -21,6 +21,9 @@ function startWave() {
   TRACE('startWave');
   wave++;
   globalWave++; // ★ 累计波次（跨关卡推进剧情）
+  challengeUsedThisWave = false; // ★ 重置每波挑战次数
+  // ★ 每波自动刷新商店（后期不会无东西可买）
+  pickShopDisplay();
   // 附魔波次递减
   if (player.enchant) { player.enchant.remaining--; if (player.enchant.remaining <= 0) player.enchant = null; }
   spawnQueue = Math.floor((4 + wave + Math.floor(wave / 2)) * STAGES[stage].spawnMult);
