@@ -45,6 +45,7 @@ HTML_TEMPLATE = '''<!DOCTYPE html>
 # 源文件合并顺序（按依赖关系排列）
 SOURCE_FILES = [
     '00_core.js',       # 画布、常量、工具函数、输入、设置、音频
+    '12_i18n.js',       # 中英文切换系统（必须在数据文件之前加载）
     '01_data.js',       # 状态、升级池、商店、词缀
     '02_elements.js',   # 元素系统、反应、伤害函数
     '03_player.js',     # 玩家对象、英雄属性
@@ -56,7 +57,6 @@ SOURCE_FILES = [
     '09_render.js',     # 所有绘制函数
     '10_ui.js',         # HUD、菜单、暂停商店、结算
     '11_main.js',       # 主循环、调试API
-    '12_i18n.js',       # 中英文切换系统（最后加载，无依赖）
 ]
 
 def build():
